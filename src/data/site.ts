@@ -7,8 +7,8 @@ export const SITE = {
   tagline: 'Academic writing, science communication, and independent technical projects from Finland.',
   description:
     'Personal website of Martti Ahtola in Finland. Published medical research summaries, technical build logs, and multimedia explainers across Medium, YouTube, Spotify, LinkedIn, and GitHub.',
-  domain: 'marttiahtola.com', // TODO: Update once custom domain is registered
-  email: 'martti.ahtola@gmail.com', // TODO: Switch to martti@<yourdomain> once email routing is live
+  domain: 'marttiahtola.com',
+  email: 'martti@marttiahtola.com',
   phone: '+358 402 204 698',
   phoneHref: 'tel:+358402204698',
   location: 'Finland',
