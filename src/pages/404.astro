@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found — Martti Ahtola"
+  description="The page you requested could not be found."
+  subtitle="404"
+>
+  <section class="section">
+    <div class="container" style="max-width: 680px;">
+      <span class="eyebrow">404 · Not Found</span>
+      <h1 style="margin-top: 0.75rem;">This page does not exist.</h1>
+      <p class="lead" style="margin-top: 1rem;">
+        The link may be outdated or mistyped. You can head back to the homepage or browse published
+        articles and build logs directly.
+      </p>
+      <div class="actions" style="margin-top: 1.75rem;">
+        <a href="/" class="btn btn--primary">Return Home</a>
+        <a href="/writing" class="btn btn--secondary">Publications and Writing</a>
+        <a href="/projects" class="btn btn--secondary">Projects and Build Logs</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
