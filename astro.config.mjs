@@ -1,9 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// Update `site` once your custom domain (e.g. https://ahtola.fi or https://marttiahtola.com) is active.
+// Update `site` once your custom domain (e.g. https://marttiahtola.com or https://marttiahtola.fi) is active.
 export default defineConfig({
-  site: 'https://ahtola.fi',
+  site: 'https://marttiahtola.com',
   build: {
     format: 'directory',
   },
