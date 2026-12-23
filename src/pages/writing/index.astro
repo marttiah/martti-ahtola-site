@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const entries = (await getCollection('writing')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+---
+
+<BaseLayout
+  title="Publications and Writing — Martti Ahtola"
+  description="Peer-reviewed medical journal summaries, research notes, and written essays by Martti Ahtola."
+  subtitle="Publications and Writing"
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow eyebrow--advisory">Publications and Essays</span>
+          <h1>Writing</h1>
+          <p class="lead" style="max-width: 58ch;">
+            Plain-language summaries of published medical journal articles, research reflections,
+            and long-form notes syndicated to Medium with canonical links back here. Every entry
+            feeds <a href="/rss.xml">RSS</a> automatically.
+          </p>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        {
+          entries.map((entry) => (
+            <a href={`/writing/${entry.id}/`} class="entry-card">
+              <div class="entry-card__top">
+                <span class={`tag ${entry.data.pillar === 'pharma' ? 'tag--pharma' : 'tag--lab'}`}>
+                  {entry.data.type}
+                </span>
+                <span class="eyebrow">{formatDate(entry.data.pubDate)}</span>
+              </div>
+              <h2 class="entry-card__title">{entry.data.title}</h2>
+              <p class="entry-card__summary">{entry.data.subtitle}</p>
+              <div class="entry-card__foot">
+                <span>{entry.data.journal ?? entry.data.pillar}</span>
+                <span>Read article &rarr;</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

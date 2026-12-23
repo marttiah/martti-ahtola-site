@@ -1,16 +1,205 @@
 ---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, CHANNELS } from '../data/site';
+
+const writingEntries = (await getCollection('writing')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const projectEntries = (await getCollection('projects')).sort(
+  (a, b) => b.data.updatedDate.valueOf() - a.data.updatedDate.valueOf()
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title={`${SITE.creatorName} — Research, Writing and Technical Projects`}
+  description={SITE.description}
+>
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow eyebrow--advisory">Finland · Academic Writing and Independent Lab</span>
+        <h1>Research, clear writing, and independent technical work.</h1>
+        <p class="lead">
+          I am <strong>{SITE.creatorName}</strong>, based in Finland. This site is the central home
+          for my published medical journal summaries, multimedia explainers, and ongoing personal
+          technical projects.
+        </p>
+        <div class="actions">
+          <a href="/writing" class="btn btn--primary" id="hero-writing-cta">
+            Publications and Writing
+          </a>
+          <a href="/projects" class="btn btn--secondary" id="hero-projects-cta">
+            Projects and Build Logs
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero__figure">
+        <div class="hero__image-wrap">
+          <img
+            src="/images/nordic-coast.jpg"
+            alt="Calm dawn light over the granite coast of Finland"
+            width="1280"
+            height="720"
+            loading="eager"
+          />
+        </div>
+        <figcaption class="hero__caption">
+          <span>Finland · Nordic Coast</span>
+          <span>{SITE.creatorName}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="pillars-heading">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">Two Core Themes</span>
+          <h2 id="pillars-heading">Academic communication and hands-on experiments.</h2>
+        </div>
+      </div>
+
+      <div class="pillar-grid">
+        <article class="pillar-card">
+          <div class="pillar-card__meta">
+            <span class="eyebrow eyebrow--advisory">01 · Academic and Scientific</span>
+            <span class="tag tag--pharma">Research</span>
+          </div>
+          <h3>Medical Journal Writing and Explainers</h3>
+          <p>
+            Making peer-reviewed medical and scientific publications easier to discover and
+            understand through plain-language summaries, structured notes, and clean visual
+            explainers.
+          </p>
+          <ul class="pillar-card__list">
+            <li>Plain-language breakdowns of published peer-reviewed articles</li>
+            <li>Notes on scientific writing and the peer-review process</li>
+            <li>Cross-posted essays on Medium, LinkedIn, and academic indexes</li>
+          </ul>
+          <div class="pillar-card__foot">
+            <a href="/writing" class="text-link">Explore Writing &rarr;</a>
+          </div>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-card__meta">
+            <span class="eyebrow eyebrow--lab">02 · Personal Lab and Media</span>
+            <span class="tag tag--lab">Projects</span>
+          </div>
+          <h3>Technical Builds and New Formats</h3>
+          <p>
+            An open workbench for personal automation projects, data-hygiene workflows, and new
+            communication formats across video, audio, and AI-assisted voice narration.
+          </p>
+          <ul class="pillar-card__list">
+            <li>Build-in-public progress logs (starting with photo archive migration)</li>
+            <li>Editorial motion explainers narrated with an AI-cloned voice</li>
+            <li>Open-source notes and reproducible scripts on GitHub</li>
+          </ul>
+          <div class="pillar-card__foot">
+            <a href="/projects" class="text-link">Explore Projects &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="featured-heading">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">Current Pilots</span>
+          <h2 id="featured-heading">Latest publication and active build log</h2>
+        </div>
+        <a href="/projects" class="text-link">All projects and writing &rarr;</a>
+      </div>
+
+      <div class="feature-grid">
+        {
+          writingEntries.slice(0, 1).map((entry) => (
+            <a href={`/writing/${entry.id}/`} class="entry-card" id={`featured-writing-${entry.id}`}>
+              <div class="entry-card__top">
+                <span class="tag tag--pharma">{entry.data.type}</span>
+                <span class="eyebrow">{formatDate(entry.data.pubDate)}</span>
+              </div>
+              <h3 class="entry-card__title">{entry.data.title}</h3>
+              <p class="entry-card__summary">{entry.data.subtitle}</p>
+              <div class="entry-card__foot">
+                <span>{entry.data.journal ?? 'Writing'}</span>
+                <span>Read note &rarr;</span>
+              </div>
+            </a>
+          ))
+        }
+
+        {
+          projectEntries
+            .filter((p) => p.data.featured)
+            .slice(0, 1)
+            .map((project) => (
+              <a
+                href={`/projects/${project.id}/`}
+                class="entry-card"
+                id={`featured-project-${project.id}`}
+              >
+                <div class="entry-card__top">
+                  <span class="tag tag--lab">{project.data.status}</span>
+                  <span class="eyebrow">Updated {formatDate(project.data.updatedDate)}</span>
+                </div>
+                <h3 class="entry-card__title">{project.data.title}</h3>
+                <p class="entry-card__summary">{project.data.summary}</p>
+                <div class="entry-card__foot">
+                  <span>{project.data.tags.slice(0, 2).join(' · ')}</span>
+                  <span>View build log &rarr;</span>
+                </div>
+              </a>
+            ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--bordered" aria-labelledby="channels-heading">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">Communication Pathways</span>
+          <h2 id="channels-heading">Where to follow along</h2>
+        </div>
+        <a href="/media" class="text-link">View all channels &rarr;</a>
+      </div>
+
+      <div class="channel-list">
+        {
+          CHANNELS.slice(0, 6).map((ch) => (
+            <a
+              href={ch.href}
+              class="channel-row"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="channel-row__head">
+                <span class="channel-row__name">{ch.name}</span>
+                <span class="channel-row__handle">
+                  {ch.handle} · {ch.status}
+                </span>
+              </div>
+              <p class="channel-row__role">{ch.role}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

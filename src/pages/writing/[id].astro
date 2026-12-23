@@ -1,0 +1,101 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('writing');
+  return entries.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const formattedDate = entry.data.pubDate.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<BaseLayout
+  title={`${entry.data.title} — Martti Ahtola`}
+  description={entry.data.subtitle}
+  subtitle="Publications and Writing"
+>
+  <article class="container" style="padding-bottom: 5rem;">
+    <header class="article-header">
+      <div class="article-header__meta">
+        <a href="/writing" class="text-link">&larr; All Writing</a>
+        <span class={`tag ${entry.data.pillar === 'pharma' ? 'tag--pharma' : 'tag--lab'}`}>
+          {entry.data.type}
+        </span>
+        <span class="eyebrow">{formattedDate}</span>
+      </div>
+
+      <h1>{entry.data.title}</h1>
+      <p class="lead" style="margin-top: 1rem;">{entry.data.subtitle}</p>
+
+      {
+        entry.data.journal && (
+          <p class="eyebrow" style="margin-top: 1rem;">
+            Published in: {entry.data.journal}
+          </p>
+        )
+      }
+
+      <div class="article-header__links">
+        {
+          entry.data.articleUrl && (
+            <a href={entry.data.articleUrl} class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+              {entry.data.articleLabel ?? 'Read Original Article'}
+            </a>
+          )
+        }
+        {
+          entry.data.pdfUrl && (
+            <a href={entry.data.pdfUrl} class="btn btn--secondary" target="_blank" rel="noopener noreferrer">
+              Download Journal PDF
+            </a>
+          )
+        }
+        {
+          entry.data.linkedinUrl && (
+            <a href={entry.data.linkedinUrl} class="btn btn--secondary" target="_blank" rel="noopener noreferrer">
+              LinkedIn Post
+            </a>
+          )
+        }
+        {
+          entry.data.youtubeUrl && (
+            <a href={entry.data.youtubeUrl} class="btn btn--secondary" target="_blank" rel="noopener noreferrer">
+              Watch on YouTube
+            </a>
+          )
+        }
+        {
+          entry.data.spotifyUrl && (
+            <a href={entry.data.spotifyUrl} class="btn btn--secondary" target="_blank" rel="noopener noreferrer">
+              Listen on Spotify
+            </a>
+          )
+        }
+      </div>
+    </header>
+
+    {
+      entry.data.draftNote && (
+        <div class="callout" style="max-width: 68ch;">
+          <span class="callout__label">Pilot Note</span>
+          <p style="margin: 0; font-size: 0.92rem;">{entry.data.draftNote}</p>
+        </div>
+      )
+    }
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

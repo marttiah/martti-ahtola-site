@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => b.data.updatedDate.valueOf() - a.data.updatedDate.valueOf()
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+---
+
+<BaseLayout
+  title="Projects and Build Logs — Martti Ahtola"
+  description="Ongoing technical build logs and published academic communication projects by Martti Ahtola."
+  subtitle="Projects and Build Logs"
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow eyebrow--lab">Personal Lab and Case Studies</span>
+          <h1>Projects and Build Logs</h1>
+          <p class="lead" style="max-width: 60ch;">
+            A mix of academic science communication and personal technical builds documented as
+            they progress, starting with my ongoing photo archive de-duplication and migration.
+          </p>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter projects by theme">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" id="filter-all">
+          All ({projects.length})
+        </button>
+        <button type="button" class="filter-btn" data-filter="pharma" aria-pressed="false" id="filter-pharma">
+          Academic and Research
+        </button>
+        <button type="button" class="filter-btn" data-filter="lab" aria-pressed="false" id="filter-lab">
+          Technical Lab
+        </button>
+      </div>
+
+      <div class="feature-grid" id="projects-grid">
+        {
+          projects.map((project) => (
+            <a
+              href={`/projects/${project.id}/`}
+              class="entry-card"
+              data-pillar={project.data.pillar}
+            >
+              {project.data.coverImage && (
+                <div
+                  class="hero__image-wrap"
+                  style="aspect-ratio: 16 / 9; margin-bottom: 0.35rem;"
+                >
+                  <img
+                    src={project.data.coverImage}
+                    alt={project.data.coverAlt ?? project.data.title}
+                    loading="lazy"
+                  />
+                </div>
+              )}
+              <div class="entry-card__top">
+                <span class={`tag ${project.data.pillar === 'pharma' ? 'tag--pharma' : 'tag--lab'}`}>
+                  {project.data.status}
+                </span>
+                <span class="eyebrow">Updated {formatDate(project.data.updatedDate)}</span>
+              </div>
+              <h2 class="entry-card__title">{project.data.title}</h2>
+              <p class="entry-card__summary">{project.data.summary}</p>
+              <div class="entry-card__foot">
+                <span>{project.data.tags.slice(0, 3).join(' · ')}</span>
+                <span>Open log &rarr;</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#projects-grid [data-pillar]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.getAttribute('data-pillar') === filter;
+          card.style.display = match ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

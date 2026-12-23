@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, CHANNELS } from '../data/site';
+---
+
+<BaseLayout
+  title="Channels and Media — Martti Ahtola"
+  description="Video explainers, audio episodes, Medium articles, academic indexes, and open-source channels by Martti Ahtola."
+  subtitle="Channels and Media"
+>
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow eyebrow--lab">{SITE.creatorName} · Multi-Medium Hub</span>
+        <h1>Video, audio, writing, and open experiments.</h1>
+        <p class="lead">
+          These personal channels are where I test clear communication formats: turning published
+          medical research and hands-on technical projects into Medium essays, editorial visual
+          explainers narrated with an AI-cloned voice, Spotify episodes, and short vertical clips.
+        </p>
+        <div class="actions">
+          <a href="/links" class="btn btn--primary">Open Link-in-Bio Page</a>
+          <a href="/rss.xml" class="btn btn--secondary">Subscribe via RSS</a>
+        </div>
+      </div>
+
+      <figure class="hero__figure">
+        <div class="hero__image-wrap">
+          <img
+            src="/images/nordic-workspace.jpg"
+            alt="Minimalist wooden study desk overlooking Finnish pine forest"
+            width="1200"
+            height="800"
+          />
+        </div>
+        <figcaption class="hero__caption">
+          <span>Workspace · {SITE.location}</span>
+          <span>@marttiahtola</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="directory-heading">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">Platform Directory</span>
+          <h2 id="directory-heading">Every active and launching channel</h2>
+        </div>
+      </div>
+
+      <div class="channel-list">
+        {
+          CHANNELS.map((ch) => (
+            <a
+              href={ch.href}
+              class="channel-row"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="channel-row__head">
+                <span class="channel-row__name">{ch.name}</span>
+                <span class="channel-row__handle">
+                  {ch.handle} · {ch.status}
+                </span>
+              </div>
+              <p class="channel-row__role">{ch.role}</p>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="callout" style="margin-top: 2rem;">
+        <span class="callout__label">Single Source of Truth</span>
+        <p style="margin: 0; font-size: 0.92rem;">
+          Update your Medium, ORCID, YouTube, Spotify, TikTok, and LinkedIn URLs in one file —{' '}
+          <code>src/data/site.ts</code> — and they automatically update across this page, the
+          homepage, and <code>/links</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

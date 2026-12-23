@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`Contact — ${SITE.creatorName}`}
+  description="Direct contact details for Martti Ahtola regarding published articles, research, media, and projects."
+  subtitle="Contact and Imprint"
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow eyebrow--advisory">Get in Touch</span>
+          <h1>Contact and Details</h1>
+          <p class="lead" style="max-width: 58ch;">
+            For questions regarding published medical articles, research collaboration, audio or
+            video projects, or technical write-ups, reach out directly by email or LinkedIn.
+          </p>
+        </div>
+      </div>
+
+      <div class="pillar-grid">
+        <div class="pillar-card">
+          <div class="pillar-card__meta">
+            <span class="eyebrow eyebrow--advisory">Direct Contact</span>
+            <span class="tag tag--pharma">Email</span>
+          </div>
+          <h3>Send a message</h3>
+          <p>
+            Whether you are writing about a published paper, a Medium essay, or an open-source
+            script, email is the simplest way to reach me (EET / Finland time).
+          </p>
+          <div class="actions" style="margin-top: 0.5rem;">
+            <a
+              href={`mailto:${SITE.email}?subject=Hello%20—%20${encodeURIComponent(SITE.creatorName)}`}
+              class="btn btn--primary"
+              id="contact-email-btn"
+            >
+              Email {SITE.email}
+            </a>
+            <a href="/media" class="btn btn--secondary" id="contact-channels-btn">
+              Browse Channels
+            </a>
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-card__meta">
+            <span class="eyebrow">Imprint</span>
+            <span class="tag">{SITE.location}</span>
+          </div>
+          <h3>Entity Information</h3>
+          <dl class="detail-list">
+            <div class="detail-list__row">
+              <dt>Author</dt>
+              <dd>{SITE.creatorName}</dd>
+            </div>
+            <div class="detail-list__row">
+              <dt>Company</dt>
+              <dd>{SITE.legalName}</dd>
+            </div>
+            <div class="detail-list__row">
+              <dt>Location</dt>
+              <dd>{SITE.location}</dd>
+            </div>
+            <div class="detail-list__row">
+              <dt>Business ID</dt>
+              <dd style="font-family: var(--font-mono);">FI {SITE.businessId}</dd>
+            </div>
+            <div class="detail-list__row">
+              <dt>Email</dt>
+              <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

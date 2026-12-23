@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Ahtola monogram">
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#111B27"/>
+  <path d="M32 14L48 48H41.4L37.8 40H26.2L22.6 48H16L32 14ZM35.4 34.4L32 26.6L28.6 34.4H35.4Z" fill="#F7F6F2"/>
+  <rect x="27" y="45" width="10" height="3" rx="1.5" fill="#2A7B76"/>
+</svg>

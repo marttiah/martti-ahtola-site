@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+
+const updatedDate = project.data.updatedDate.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<BaseLayout
+  title={`${project.data.title} — Martti Ahtola`}
+  description={project.data.summary}
+  subtitle="Projects and Build Logs"
+>
+  <article class="container" style="padding-bottom: 5rem;">
+    <header class="article-header">
+      <div class="article-header__meta">
+        <a href="/projects" class="text-link">&larr; All Projects</a>
+        <span class={`tag ${project.data.pillar === 'pharma' ? 'tag--pharma' : 'tag--lab'}`}>
+          {project.data.status}
+        </span>
+        <span class="eyebrow">Updated {updatedDate}</span>
+      </div>
+
+      <h1>{project.data.title}</h1>
+      <p class="lead" style="margin-top: 1rem;">{project.data.summary}</p>
+
+      <div class="article-header__links">
+        {
+          project.data.repoUrl && (
+            <a href={project.data.repoUrl} class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+              View on GitHub
+            </a>
+          )
+        }
+        {
+          project.data.externalUrl && (
+            <a href={project.data.externalUrl} class="btn btn--secondary" target="_blank" rel="noopener noreferrer">
+              External Link
+            </a>
+          )
+        }
+      </div>
+    </header>
+
+    {
+      project.data.coverImage && (
+        <figure style="margin: 0 0 2.5rem; max-width: 780px;">
+          <div class="hero__image-wrap" style="aspect-ratio: 16 / 9;">
+            <img
+              src={project.data.coverImage}
+              alt={project.data.coverAlt ?? project.data.title}
+            />
+          </div>
+        </figure>
+      )
+    }
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

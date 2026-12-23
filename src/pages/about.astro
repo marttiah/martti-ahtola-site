@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`About — ${SITE.creatorName}`}
+  description="Background on Martti Ahtola, academic publishing, personal technical projects, and Ahtola in Finland."
+  subtitle="Background and Focus"
+>
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow eyebrow--advisory">About · {SITE.location}</span>
+        <h1>Academic curiosity meets practical building.</h1>
+        <p class="lead">
+          I am <strong>{SITE.creatorName}</strong>, based in Finland. This site brings together my
+          published academic and medical writing, multimedia communication experiments, and personal
+          technical projects in one calm, independent place.
+        </p>
+        <div class="actions">
+          <a href="/writing" class="btn btn--primary">Read Latest Writing</a>
+          <a href="/media" class="btn btn--secondary">Explore Channels</a>
+        </div>
+      </div>
+
+      <figure class="hero__figure">
+        <div class="hero__image-wrap">
+          <img
+            src="/images/nordic-workspace.jpg"
+            alt="Minimalist wooden study desk overlooking Finnish pine forest"
+            width="1200"
+            height="800"
+          />
+        </div>
+        <figcaption class="hero__caption">
+          <span>Workspace · {SITE.location}</span>
+          <span>{SITE.creatorName}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="focus-heading">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">Current Focus</span>
+          <h2 id="focus-heading">What I am working on and exploring</h2>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <article class="spec-item">
+          <span class="eyebrow">01</span>
+          <h3>Academic Publishing</h3>
+          <p>
+            Sharing readable, transparent summaries of peer-reviewed medical journal work and
+            reflecting on how complex research can be communicated clearly across formats.
+          </p>
+        </article>
+
+        <article class="spec-item">
+          <span class="eyebrow">02</span>
+          <h3>Personal Technical Lab</h3>
+          <p>
+            Building and documenting practical personal projects from start to finish, beginning
+            with de-duplicating and migrating a multi-year digital photo archive cleanly.
+          </p>
+        </article>
+
+        <article class="spec-item">
+          <span class="eyebrow">03</span>
+          <h3>New Media Pipelines</h3>
+          <p>
+            Testing lightweight workflows that turn one written note into Medium essays, clean
+            editorial explainer videos with AI-cloned voice narration, Spotify episodes, and short
+            clips.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="entity-heading">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">Background</span>
+          <h2 id="entity-heading">About {SITE.companyShortName}</h2>
+        </div>
+      </div>
+
+      <div class="pillar-grid">
+        <div>
+          <p class="lead">
+            <strong>{SITE.companyShortName}</strong> ({SITE.legalName}) is a Finnish company
+            founded in {SITE.foundedYear} in Finland.
+          </p>
+          <p>
+            At present, this website is focused purely on academic communication, writing, and
+            personal brand projects rather than active consulting engagements.
+          </p>
+        </div>
+
+        <dl class="detail-list">
+          <div class="detail-list__row">
+            <dt>Entity</dt>
+            <dd>{SITE.legalName}</dd>
+          </div>
+          <div class="detail-list__row">
+            <dt>Location</dt>
+            <dd>{SITE.location}</dd>
+          </div>
+          <div class="detail-list__row">
+            <dt>Founded</dt>
+            <dd>{SITE.foundedYear}</dd>
+          </div>
+          <div class="detail-list__row">
+            <dt>Business ID</dt>
+            <dd style="font-family: var(--font-mono);">FI {SITE.businessId}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

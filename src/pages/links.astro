@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, CHANNELS } from '../data/site';
+---
+
+<BaseLayout
+  title={`Links — ${SITE.creatorName}`}
+  description="Official link hub for Martti Ahtola across writing, academic profiles, video, audio, and projects."
+  subtitle="Link Hub"
+>
+  <section class="section">
+    <div class="container">
+      <div style="max-width: 560px; margin: 0 auto 2rem; text-align: center;">
+        <img
+          src="/brand/martti-ahtola-monogram.svg"
+          alt="Martti Ahtola monogram"
+          width="88"
+          height="88"
+          style="margin: 0 auto 1rem; border-radius: 14px; border: 1px solid var(--rule);"
+        />
+        <h1 style="font-size: 2.1rem;">{SITE.creatorName}</h1>
+        <p style="margin-top: 0.5rem;">
+          {SITE.location} · Published medical writing, multimedia explainers, and technical build
+          logs.
+        </p>
+      </div>
+
+      <div class="links-stack">
+        <a href="/writing/post-authorisation-safety-studies/" class="bio-link">
+          <div>
+            <span class="bio-link__title">Post-Authorisation Safety Studies (JCS Vol. 18, Issue 4)</span>
+            <span class="bio-link__sub">Summary of my latest Journal for Clinical Studies article and links</span>
+          </div>
+          <span class="bio-link__arrow">&rarr;</span>
+        </a>
+
+        <a href="/projects/photo-deduplication-migration/" class="bio-link">
+          <div>
+            <span class="bio-link__title">Photo De-duplication and Migration Build Log</span>
+            <span class="bio-link__sub">In-progress status updates and notes</span>
+          </div>
+          <span class="bio-link__arrow">&rarr;</span>
+        </a>
+
+        <a href="/about" class="bio-link">
+          <div>
+            <span class="bio-link__title">About {SITE.creatorName}</span>
+            <span class="bio-link__sub">Background, academic focus, and channels</span>
+          </div>
+          <span class="bio-link__arrow">&rarr;</span>
+        </a>
+
+        {
+          CHANNELS.map((ch) => (
+            <a
+              href={ch.href}
+              class="bio-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div>
+                <span class="bio-link__title">{ch.name}</span>
+                <span class="bio-link__sub">{ch.handle} · {ch.status}</span>
+              </div>
+              <span class="bio-link__arrow">&nearr;</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

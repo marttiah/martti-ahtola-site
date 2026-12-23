@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" role="img" aria-label="Ahtola social avatar">
+  <rect width="400" height="400" fill="#111B27"/>
+  <rect x="24" y="24" width="352" height="352" rx="16" stroke="#2A394A" stroke-width="1.5"/>
+  <path d="M200 94L286 278H250.5L231.2 234.8H168.8L149.5 278H114L200 94ZM218.2 204.6L200 162.4L181.8 204.6H218.2Z" fill="#F7F6F2"/>
+  <rect x="172" y="264" width="56" height="14" rx="7" fill="#2A7B76"/>
+  <text x="200" y="334" text-anchor="middle" fill="#9FB0C0" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" letter-spacing="8">AHTOLA</text>
+</svg>

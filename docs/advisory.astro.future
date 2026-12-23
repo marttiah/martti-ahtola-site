@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Advisory — AHTOLA Pharmaceutical Consulting"
+  description="Independent Finnish pharmaceutical consulting and scientific writing services operated globally by Martti Ahtola, MSc. Pharm."
+  brandContext="advisory"
+>
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow eyebrow--advisory">AHTOLA · Pharmaceutical Advisory</span>
+        <h1>Independent expertise for the pharmaceutical industry.</h1>
+        <p class="lead">
+          Founded in {SITE.foundedYear} in Hamina, Finland, <strong>{SITE.brandName}</strong>{' '}
+          (registered as {SITE.legalName}) provides focused, senior-level consulting and scientific
+          communication services to pharmaceutical and healthcare organizations globally.
+        </p>
+        <div class="actions">
+          <a href={`mailto:${SITE.email}?subject=Consulting%20Inquiry%20—%20Ahtola`} class="btn btn--primary" id="advisory-email-cta">
+            Start a Conversation
+          </a>
+          <a href="/contact" class="btn btn--secondary">Company &amp; Legal Details</a>
+        </div>
+      </div>
+
+      <figure class="hero__figure">
+        <div class="hero__image-wrap">
+          <img
+            src="/images/nordic-coast.jpg"
+            alt="Nordic archipelago granite and calm water"
+            width="1280"
+            height="720"
+          />
+        </div>
+        <figcaption class="hero__caption">
+          <span>Operated by {SITE.creatorName}, {SITE.credentials}</span>
+          <span>Est. {SITE.foundedYear}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow eyebrow--advisory">Core Capabilities</span>
+          <h2 id="services-heading">How we work with pharmaceutical teams</h2>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <article class="spec-item">
+          <span class="eyebrow">01</span>
+          <h3>Pharmaceutical Consulting</h3>
+          <p>
+            Flexible, senior-level specialist support for pharmaceutical industry projects — from
+            targeted expert reviews to ongoing advisory engagements across European and global
+            markets.
+          </p>
+        </article>
+
+        <article class="spec-item">
+          <span class="eyebrow">02</span>
+          <h3>Medical &amp; Scientific Writing</h3>
+          <p>
+            Clear, evidence-based manuscript preparation, peer-reviewed journal articles, and
+            structured scientific summaries tailored for clinical, industry, and multidisciplinary
+            audiences.
+          </p>
+        </article>
+
+        <article class="spec-item">
+          <span class="eyebrow">03</span>
+          <h3>Technical &amp; Modern Workflows</h3>
+          <p>
+            Combining formal pharmacy training with hands-on digital literacy to modernize research
+            documentation, knowledge sharing, and cross-functional communication.
+          </p>
+        </article>
+      </div>
+
+      <div class="callout" style="margin-top: 2.5rem;">
+        <span class="callout__label">Editable Customization Slot</span>
+        <p style="margin: 0; font-size: 0.94rem;">
+          Update the three capability blocks above in <code>src/pages/advisory.astro</code> with your
+          exact pharmaceutical focus areas (e.g., GMP/quality, regulatory affairs, pharmacovigilance,
+          clinical affairs, or medical writing) so B2B prospects immediately see your specialty.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="principal-heading">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">Principal &amp; Credentials</span>
+          <h2 id="principal-heading">{SITE.creatorName}, {SITE.credentials}</h2>
+        </div>
+      </div>
+
+      <div class="pillar-grid">
+        <div>
+          <p class="lead">
+            Ahtola is an owner-operated Finnish practice. When you engage Ahtola, you work directly
+            with the principal — with transparent communication, scientific rigor, and zero agency
+            overhead.
+          </p>
+          <p>
+            Based in southern Finland and operating internationally, the practice serves clients
+            remotely across time zones and travels for key milestones and industry conferences.
+          </p>
+          <div class="actions" style="margin-top: 1.5rem;">
+            <a href="/writing" class="text-link">Read published medical work &rarr;</a>
+          </div>
+        </div>
+
+        <dl class="detail-list">
+          <div class="detail-list__row">
+            <dt>Legal Entity</dt>
+            <dd>{SITE.legalName}</dd>
+          </div>
+          <div class="detail-list__row">
+            <dt>Business ID (Y-tunnus)</dt>
+            <dd style="font-family: var(--font-mono);">{SITE.businessId}</dd>
+          </div>
+          <div class="detail-list__row">
+            <dt>Founded</dt>
+            <dd>{SITE.foundedYear} · Finland</dd>
+          </div>
+          <div class="detail-list__row">
+            <dt>Direct Email</dt>
+            <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+          </div>
+          <div class="detail-list__row">
+            <dt>Phone</dt>
+            <dd><a href={SITE.phoneHref}>{SITE.phone}</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
